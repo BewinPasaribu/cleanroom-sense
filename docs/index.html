@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="gsense-version" content="1.0 · Des 2026">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CleanRoom Sense</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=3a5a83506b">
+<link rel="stylesheet" href="assets/fonts/huruf.css?v=544d1d01ca">
+<script src="js/tema-awal.js?v=54f2fb648c"></script>
+<link rel="stylesheet" href="css/gsense.css?v=e4366ee3fe">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="gsMark" viewBox="0 0 68.58 48.30"><path d="M6 44 A28.3 28.3 0 0 1 62.6 44" fill="none" stroke="var(--gs-g,#2F6FDB)" stroke-width="7" stroke-linecap="round"/>
+<path d="M14.2 30.5 L19.6 33.4 M34.3 18.9 L34.3 25 M54.4 30.5 L49 33.4" stroke="var(--gs-g,#2F6FDB)" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M34.3 44 L50.5 24.5" stroke="var(--gs-s,#F4BF3F)" stroke-width="5.2" stroke-linecap="round"/><circle cx="34.3" cy="44" r="5.6" fill="var(--gs-s,#F4BF3F)"/></symbol></defs></svg>
+<div class="dash-bg" aria-hidden="true"><div class="lg-photo"></div><i class="dash-wash"></i></div>
+<div class="wrap" hidden>
+  <aside class="sidebar" id="mnav" aria-label="Navigasi utama" hidden>
+    <div class="sb-brand">
+      <svg class="gs-mark" viewBox="0 0 68.58 48.30" aria-hidden="true" focusable="false"><use href="#gsMark"/></svg>
+      <div class="gs-text">
+        <div class="sb-title">CR<span class="gs-g">-</span>SENSE</div>
+        <div class="sb-sub"><i>Cleanroom Environmental Monitoring</i></div>
+      </div>
+    </div>
+    <div class="sb-dept" id="sbDept" hidden></div>
+    <div class="sb-user"><button class="sb-avatar" id="sbAvatar" type="button" aria-label="Ubah avatar" title="Ubah avatar"><span id="sbAvatarTxt"></span><img id="sbAvatarImg" alt="" hidden><i class="sb-cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg></i></button><div style="min-width:0"><b id="sbName"></b><span id="mnavWho"></span></div></div>
+    <nav class="sb-nav" id="mnavList">
+      <div class="sb-group"><div class="sb-label">Utama</div>
+      <div class="mnav-item" data-tab="dash" data-go="dash" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></div>
+      <div class="mnav-item" data-tab="catat" data-go="catat" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg><span>Catat</span></div>
+      <div class="mnav-item" data-tab="riwayat" data-go="riwayat" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7" stroke-linecap="round"/><path d="M3 4v5h5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Riwayat</span></div>
+      </div>
+      <div class="sb-group"><div class="sb-label">Pengaturan</div>
+      <div class="mnav-item" data-tab="ruangan" data-go="ruangan" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V9l9-6 9 6v12" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke-linejoin="round"/></svg><span>Ruangan</span></div>
+      <div class="mnav-item" data-tab="alat" data-go="alat" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.5 2.5-2-2 2.5-2.5z" stroke-linejoin="round"/></svg><span>Alat</span></div>
+      <div class="mnav-item" data-tab="operator" data-go="operator" role="button" tabindex="0" id="mnav-operator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke-linecap="round"/></svg><span>Operator</span></div>
+      <div class="mnav-item" data-tab="log" data-go="log" role="button" tabindex="0" id="mnav-log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" stroke-linecap="round"/></svg><span>Log aktivitas</span></div>
+      </div>
+      <div class="sb-group"><div class="sb-label">Persetujuan</div>
+      <div class="mnav-item" data-tab="ttd" data-go="ttd" role="button" tabindex="0" id="mnav-ttd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17c2-3 4 3 6 0s4 3 6 0 4 3 4 0" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20h14" stroke-linecap="round"/></svg><span>Tanda tangan</span></div>
+      </div>
+    </nav>
+    <div class="sb-foot">
+      <div class="mnav-item" id="mnavTheme" role="button" tabindex="0" aria-label="Ganti tema tampilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round"/></svg><span id="mnavThemeLbl">Tema: Terang</span></div>
+      <div class="mnav-item" id="mnavAv" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1.2-2.4 3.2-3.5 5.5-3.5s4.3 1.1 5.5 3.5" stroke-linecap="round"/></svg><span>Ganti avatar</span></div>
+      <div class="mnav-item" id="mnavPw" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg><span>Ganti password</span></div>
+      <div class="mnav-item mnav-logout" id="mnavOut" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Keluar</span></div>
+    </div>
+  </aside>
+  <div class="sb-backdrop" id="sbBackdrop"></div>
+  <div class="main">
+  <div class="gs-bar" id="gsBar" aria-live="polite">
+    <div class="gsb-hi"><span class="gsb-av" id="gsbAv">–</span><span>Selamat datang, <b id="gsbName"></b></span></div>
+    <div class="gsb-ai" title="Info pemantauan"><i class="gsb-dot"></i><span id="gsbMsg"></span><span class="gsb-caret"></span></div>
+    <div class="gsb-clock"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg><span id="gsbClock"></span></div>
+  </div>
+  <header class="top">
+    <button class="sb-toggle" id="mnavBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="mnav">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+    </button>
+    <div>
+      <h1 id="pageTitle">Dashboard</h1>
+      <p id="whoami">Pilih ruangan, foto instrumen, sistem membaca nilainya.</p>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="dash" aria-selected="false">Dashboard</button>
+      <button role="tab" data-tab="catat" aria-selected="true">Catat</button>
+      <button role="tab" data-tab="riwayat" aria-selected="false">Riwayat</button>
+      <button role="tab" data-tab="ruangan" aria-selected="false">Ruangan</button>
+      <button role="tab" data-tab="alat" aria-selected="false">Alat</button>
+      <button role="tab" data-tab="operator" aria-selected="false" id="tab-operator" hidden>Operator</button>
+    <button role="tab" data-tab="log" aria-selected="false" id="tab-log" hidden>Log</button>
+      <button role="tab" data-tab="ttd" aria-selected="false" id="tab-ttd" hidden>Tanda tangan</button>
+    </nav>
+    <div class="acct" id="acct" hidden><button class="btn link" id="pwBtn">Ganti password</button><button class="btn link" id="outBtn">Keluar</button></div>
+    <div class="hero-pic" aria-hidden="true"></div>
+</header>
+
+  <!-- DASHBOARD -->
+  <section class="view" id="v-dash" hidden>
+    <div class="dash-head">
+      <div><div class="dash-date" id="dashDate"></div><div class="small muted" id="dashHello"></div></div>
+      <button class="btn primary" id="dashGo" style="flex:0 0 auto"></button>
+    </div>
+    <div id="headDash" hidden>
+      <div class="hd-top"><div><h3 class="hd-title" id="hdTitle">Persetujuan per divisi</h3><p class="small muted" id="hdSub"></p></div><button class="btn" id="hdSeen" type="button" hidden>Tandai sudah dilihat</button></div>
+      <div class="hd-notes" id="hdNotes" aria-live="polite"></div>
+      <div class="hd-divs" id="hdDivs"></div>
+      <div class="dcard hd-hist"><div class="dhead"><h3>Status tanda tangan 6 bulan terakhir</h3><span class="small muted">per divisi</span></div><div class="tablewrap hd-tw"><table class="hd-tbl" id="hdTbl"></table></div></div>
+      <div class="sup-sep" id="hdSep">Rincian departemen</div>
+    </div>
+    <div id="supDash" hidden>
+      <div class="kpis" id="supKpi"></div>
+      <div class="sup-h"><h3>Semua departemen</h3><span class="small muted">ketuk kartu untuk membuka departemen</span></div>
+      <div class="supgrid" id="supDepts"></div>
+      <div class="dgrid">
+        <div class="dcard span2"><div class="dhead"><h3>Perlu perhatian · semua departemen</h3><span class="small muted" id="supAttnN"></span></div><div id="supAttn"></div></div>
+        <div class="dcard"><div class="dhead"><h3>Kualitas pembacaan</h3><span class="small muted">bulan ini</span></div><div id="supAI"></div></div>
+        <div class="dcard span3"><div class="dhead"><h3>Aktivitas terbaru · semua departemen</h3></div><div id="supFeed"></div></div>
+      </div>
+      <div class="sup-sep" id="supSep"></div>
+    </div>
+    <div class="kpis" id="dashKpi"></div>
+    <div class="dgrid">
+      <div class="dcard span2"><div class="dhead"><h3>Tren pencatatan bulan ini</h3><div class="dlegend"><i style="background:var(--dk-ok)"></i>Sesuai<i style="background:var(--dk-alert)"></i>Alert<i style="background:var(--dk-action)"></i>Action</div></div><div class="chartbox" id="dashTrend"></div></div>
+      <div class="dcard"><div class="dhead"><h3>Status bulan ini</h3></div><div id="dashDonut"></div></div>
+      <div class="dcard span2"><div class="dhead"><h3>Perlu perhatian hari ini</h3><span class="small muted" id="dashAttnN"></span></div><div id="dashAttn"></div></div>
+      <div class="dcard"><div class="dhead"><h3>Kualitas pembacaan</h3><span class="small muted">bulan ini</span></div><div id="dashAI"></div></div>
+      <div class="dcard span2"><div class="dhead"><h3>Aktivitas terbaru</h3></div><div id="dashFeed"></div></div>
+      <div class="dcard"><div class="dhead"><h3>Tanda tangan</h3><span class="small muted" id="dashSgMonth"></span></div><div id="dashSign"></div></div>
+    </div>
+  </section>
+
+  <!-- CATAT -->
+  <section class="view" id="v-catat">
+    <div class="progress"><span class="big" id="progNum">0/0</span><span class="muted">ruangan tercatat hari ini</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div id="noRooms" class="notice" hidden>Belum ada ruangan terdaftar. Tambahkan di tab <button class="btn link" data-go="ruangan">Ruangan</button>.</div>
+    <input type="search" id="roomSearch" placeholder="Cari ruangan…" aria-label="Cari ruangan">
+    <div class="filters" role="group" aria-label="Filter ruangan">
+      <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
+      <button class="chip" data-filter="todo" aria-pressed="false">Belum dicatat</button>
+      <button class="chip" data-filter="done" aria-pressed="false">Sudah dicatat</button>
+    </div>
+    <div class="rooms" id="roomGrid"></div>
+
+    <div class="form" id="recForm" hidden>
+      <div class="formhead">
+        <div><h2 id="fRoom"></h2><div class="small muted" id="fLast"></div></div>
+        <div class="row" style="flex:0 0 auto;gap:8px"><button class="btn" id="liburBtn" style="flex:0 0 auto">Tandai libur hari ini</button><button class="btn" id="closeForm" style="flex:0 0 auto">Ganti ruangan</button></div>
+      </div>
+      <div id="calNotice"></div>
+      <div class="shots" id="shots">
+        <div class="shot" id="shot-thermo"></div>
+        <div class="shot" id="shot-gOpen"></div>
+        <div class="shot" id="shot-gClosed"></div>
+      </div>
+      <div class="panel">
+        <div class="gauges four" id="gauges">
+          <div class="readout" id="ro-suhu"><div class="name">Suhu (IN)</div><div class="val"><span class="v" id="v-suhu">--</span><span class="unit">°C</span></div><div class="spec"></div><div class="m" id="m-suhu"></div></div>
+          <div class="readout" id="ro-rh"><div class="name">Kelembaban (RH)</div><div class="val"><span class="v" id="v-rh">--</span><span class="unit">%</span></div><div class="spec"></div><div class="m" id="m-rh"></div></div>
+          <div class="readout" id="ro-dpOpen"><div class="name">Tekanan · pintu terbuka</div><div class="val"><span class="v" id="v-dpOpen">--</span><span class="unit">Pa</span></div><div class="spec"></div><div class="m" id="m-dpOpen"></div></div>
+          <div class="readout" id="ro-dpClosed"><div class="name">Tekanan · pintu tertutup</div><div class="val"><span class="v" id="v-dpClosed">--</span><span class="unit">Pa</span></div><div class="spec"></div><div class="m" id="m-dpClosed"></div></div>
+        </div>
+        <div class="times">
+          <div><span id="t-thermo-lbl">Foto thermohygro</span><b id="t-thermo">–</b></div>
+          <div class="dpOnly">Pintu terbuka<b id="t-gOpen">–</b></div>
+          <div class="dpOnly">Pintu tertutup<b id="t-gClosed">–</b></div>
+        </div>
+      </div>
+      <div id="flags"></div>
+      <div class="field">
+        <label for="in-note" id="noteLbl">Catatan (opsional)</label>
+        <input id="in-note" type="text" placeholder="Misal: No. NC / tindakan yang diambil">
+      </div>
+      <button class="btn primary" id="saveBtn">Simpan catatan</button>
+      <div class="status" id="saveStatus" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- RIWAYAT -->
+  <section class="view" id="v-riwayat" hidden>
+    <div class="rcard rfilter"><div class="row">
+      <div class="field"><label for="f-month">Bulan</label><input id="f-month" type="month"></div>
+      <div class="field"><label for="f-room">Ruangan</label><select id="f-room"></select></div>
+    </div></div>
+    <div class="rcard">
+      <div class="rhead"><h3>Ekspor bulanan</h3></div>
+      <div class="exportbar" id="exportBar">
+        <button class="btn primary" id="xlsxBtn">Excel CRS-F01</button>
+        <button class="btn primary" id="pdfBtn">PDF CRS-F01</button>
+        <button class="btn" id="csvBtn">CSV data mentah</button>
+        <span class="small muted">Satu halaman per ruangan. Pilih "Semua ruangan" untuk mengekspor semuanya.</span>
+      </div>
+      <div class="status" id="exportStatus" aria-live="polite"></div>
+    </div>
+    <div class="rcard" id="recapCard">
+      <div class="rhead"><h3>Rekap tahunan</h3></div>
+      <div class="exportbar" id="recapBar">
+        <div class="field"><label for="f-year">Tahun rekap</label><input id="f-year" type="number" min="2000" max="2100" step="1" inputmode="numeric"></div>
+        <button class="btn primary" id="recapBtn" type="button">Excel Rekap Tahunan (Suhu · RH · Tekanan)</button>
+        <span class="small muted">Satu berkas, 3 sheet (Suhu, Kelembaban RH, Tekanan): satu kolom per ruangan, satu baris per tanggal, Januari–Desember. Baris tanggal libur di bulan berjalan diberi warna biru.</span>
+      </div>
+      <div class="status" id="recapStatus" aria-live="polite"></div>
+    </div>
+    <div id="histSummary" class="small muted" style="margin-bottom:8px"></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Waktu</th><th>Ruangan</th><th class="num">Suhu °C</th><th class="num">RH %</th><th class="num gaugeOnly">Pintu terbuka Pa</th><th class="num gaugeOnly">Pintu tertutup Pa</th><th>Status</th><th>Foto</th><th>Dicatat oleh</th><th>Keterangan</th></tr></thead>
+      <tbody id="histBody"></tbody>
+    </table></div>
+    <div class="histmore" id="histMore" hidden><button class="btn" id="histMoreBtn" type="button"></button></div>
+  </section>
+
+  <!-- RUANGAN -->
+  <section class="view" id="v-ruangan" hidden>
+    <div class="rm-top">
+      <div class="rm-ttl"><h2>Ruangan dan batas spesifikasi</h2><p class="muted small" id="roomCount"></p></div>
+      <button class="btn primary rm-new" id="roomNew" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Tambah ruangan</button>
+    </div>
+    <div class="rm-stats" id="roomStats"></div>
+    <div id="roomReadonly" class="notice" hidden>Hanya pemilik atau editor yang dapat mengubah daftar ruangan.</div>
+    <div id="roomAdmin">
+      <details class="fold rm-set" id="deptCfgFold"><summary><span>Pengaturan departemen</span><span class="rm-set-sum" id="deptCfgSum"></span></summary><div class="foldbody">
+      <div class="deptcfg tone-group" id="deptCfg" data-tone="success"><label class="dc-row tone-opt" for="dc-gauge"><input type="checkbox" id="dc-gauge"><span class="tone-dot" aria-hidden="true"></span><span class="tone-tx"><b>Departemen ini memakai Magnehelic</b><small id="dc-gauge-note">Pengukur tekanan diferensial</small></span></label><label class="dc-row tone-opt" for="dc-recap"><input type="checkbox" id="dc-recap"><span class="tone-dot" aria-hidden="true"></span><span class="tone-tx"><b>Departemen ini membuat Rekap Tahunan</b><small id="dc-recap-note">CRS-F02</small></span></label></div>
+      </div></details>
+      <fieldset class="rm-form fl" id="roomForm" hidden>
+        <legend id="roomFormTitle">Tambah satu ruangan</legend>
+        <div class="fl-sec">
+          <div class="fl-aside"><h3>Identitas ruangan</h3><p>Nomor dan nama ruangan seperti tertulis di formulir CRS-F01. Standar menentukan batas bawaan yang diisi otomatis.</p></div>
+          <div class="fl-body rm-idgrid">
+            <div class="field f-no"><label for="r-no">No Ruangan</label><input id="r-no" type="text" placeholder="Contoh: PR16"></div>
+            <div class="field f-nm"><label for="r-name">Nama ruangan</label><input id="r-name" type="text" placeholder="Contoh: Ruang Granulasi 1"></div>
+            <div class="field f-dv" id="r-div-wrap" hidden><label for="r-div">Divisi</label><select id="r-div" title="Formulir ruangan ini diperiksa dan ditandatangani oleh SPV divisi yang dipilih"></select><p class="fl-help">SPV divisi ini yang memeriksa formulirnya.</p></div>
+            <div class="field f-sd"><label for="r-std">Standar (sesuai CRS-F01)</label><select id="r-std"></select></div>
+          </div>
+        </div>
+        <div class="fl-sec">
+          <div class="fl-aside"><h3>Alat ukur</h3><p>Jenis alat menentukan cara AI membaca foto. Profil kalibrasi diambil dari menu Alat.</p></div>
+          <div class="fl-body">
+            <div class="tkind tone-group" data-tone="info" role="radiogroup" aria-labelledby="tkindLbl"><span class="flabel" id="tkindLbl">Alat ukur suhu</span><label class="tone-opt"><input type="radio" name="tkind" value="thermo" checked><span class="tone-dot" aria-hidden="true"></span><span class="tone-tx"><b>Thermohygro digital</b><small>Layar angka · membaca suhu &amp; RH</small></span></label><label class="tone-opt"><input type="radio" name="tkind" value="dial"><span class="tone-dot" aria-hidden="true"></span><span class="tone-tx"><b>Thermohygro jarum (analog)</b><small>Dua jarum · membaca suhu &amp; RH</small></span></label><label class="tone-opt"><input type="radio" name="tkind" value="lig"><span class="tone-dot" aria-hidden="true"></span><span class="tone-tx"><b>Termometer kaca</b><small>Liquid-in-glass · hanya suhu</small></span></label><label class="tone-opt"><input type="radio" name="tkind" value="led"><span class="tone-dot" aria-hidden="true"></span><span class="tone-tx"><b>Controller LED</b><small>Angka merah menyala · kiri suhu, kanan RH</small></span></label></div>
+            <span class="flabel tone-lbl">Parameter yang dicatat</span><div class="rm-checks tone-group" data-tone="success"><label class="tone-opt" id="rhonRow" for="r-rhon"><input type="checkbox" id="r-rhon" checked><span class="tone-dot" aria-hidden="true"></span><span class="tone-tx"><b>Kelembaban (RH)</b><small>Dicatat di formulir bersama suhu</small></span></label><label class="tone-opt gaugeOnly" for="r-hasdp"><input type="checkbox" id="r-hasdp" checked><span class="tone-dot" aria-hidden="true"></span><span class="tone-tx"><b>Tekanan · Magnehelic</b><small>Pintu terbuka &amp; pintu tertutup</small></span></label></div>
+            <div class="rm-prof">
+              <div class="field"><label for="r-tprof">Profil kalibrasi alat</label><select id="r-tprof"></select><p class="fl-help" id="r-tprof-help"></p></div>
+              <div class="field gaugeOnly"><label for="r-gprof">Profil pengukur tekanan</label><select id="r-gprof"></select></div>
+            </div>
+          </div>
+        </div>
+        <div class="fl-sec">
+          <div class="fl-aside"><h3>Batas spesifikasi</h3><p>Hasil catatan yang melewati batas ditandai <b>Alert</b> atau <b>Action</b> secara otomatis.</p></div>
+          <div class="fl-body rm-lims">
+            <div class="rm-lg t"><div class="rm-lh">Suhu · °C</div><div class="rm-lf">
+              <div class="field"><label for="r-tlo">Min</label><input id="r-tlo" type="number" step="1"></div>
+              <div class="field"><label for="r-thi">Maks</label><input id="r-thi" type="number" step="1"></div>
+              <div class="field"><label for="r-talert">Alert ≥</label><input id="r-talert" type="number" step="1"></div>
+              <div class="field"><label for="r-tact">Action ≥</label><input id="r-tact" type="number" step="1"></div></div></div>
+            <div class="rm-lg h" id="rhLims"><div class="rm-lh">Kelembaban · %RH</div><div class="rm-lf">
+              <div class="field"><label for="r-rhalert">Alert ≥</label><input id="r-rhalert" type="number" step="1"></div>
+              <div class="field"><label for="r-rhact">Action ≥</label><input id="r-rhact" type="number" step="1"></div></div></div>
+            <div class="rm-lg p gaugeOnly" id="dpLims"><div class="rm-lh">Tekanan · Pa</div><div class="rm-lf">
+              <div class="field"><label for="r-dpalert">Alert ≤</label><input id="r-dpalert" type="number" step="1"></div>
+              <div class="field"><label for="r-dpact">Action ≤</label><input id="r-dpact" type="number" step="1"></div></div></div>
+          </div>
+        </div>
+        <div class="fl-foot rm-actions"><div class="status" id="roomStatus" aria-live="polite"></div><button class="btn" id="roomCancel" type="button">Batal</button><button class="btn primary" id="roomSave" type="button">Simpan ruangan</button></div>
+      </fieldset>
+    </div>
+    <div class="listtools rm-tools"><input type="search" id="roomListSearch" placeholder="Cari nomor atau nama ruangan…" aria-label="Cari di daftar ruangan" autocomplete="off"></div>
+  <div class="list roomlist" id="roomList"></div>
+  <div class="histmore" id="roomMore" hidden><button class="btn" id="roomMoreBtn" type="button"></button></div>
+  </section>
+
+  <!-- ALAT -->
+  <section class="view" id="v-alat" hidden>
+    <h2>Profil alat dan kalibrasi pembacaan</h2>
+    <p class="muted small">Sistem membaca foto berdasarkan profil ini. Kalibrasi cukup sekali per model alat; semua ruangan dengan model yang sama memakai profil yang sama.</p>
+    <details class="fold"><summary>Petunjuk kalibrasi dan cara kerja model</summary><div class="foldbody"><ol class="steps">
+      <li>Thermohygrometer: foto layar alat dari depan dan tegak, lalu geser kotak "Suhu IN" tepat menutupi angka suhu baris atas (IN, bukan OUT) dan kotak "RH" menutupi angka RH, tanpa simbol °C, %, maupun tulisan IN. Jam di layar tidak perlu dibaca karena waktu diambil dari timestamp kamera. Yang disimpan hanya angka di depan koma (27.5 dicatat 27).</li>
+      <li class="gaugeOnly">Pengukur tekanan: foto gauge dari depan, ketuk garis skala nol, tengah, dan maksimum, lalu tandai area yang tertutup label kalibrasi agar diabaikan.</li>
+      <li class="gaugeOnly">Foto dari depan dan tegak lurus terhadap gauge. Jarum berada beberapa milimeter di atas dial, jadi foto dari samping membuat jarum tampak bergeser (paralaks), sama seperti membaca manual.</li>
+      <li class="gaugeOnly">Model belajar: setiap catatan tekanan yang disimpan menjadi contoh latihan. Setelah 20 contoh, model dilatih di perangkat ini dan hanya dipakai jika terbukti lebih akurat dari metode dasar.</li>
+    </ol></div></details>
+    <div class="notice" id="storageBox" hidden></div>
+    <div id="devReadonly" class="notice" hidden>Hanya pemilik atau editor yang dapat mengubah profil alat.</div>
+    <div class="rcard fl fl-card" id="devAdmin">
+      <div class="fl-sec">
+        <div class="fl-aside"><h3>Kalibrasi alat baru</h3><p>Pilih jenis alat, lalu foto alatnya dan paskan kotak bacaan. Cukup sekali per model alat.</p></div>
+        <div class="fl-body dv-opts">
+          <button class="dv-opt" data-cal="thermo" type="button"><span class="dv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h3M8 12h8M8 16h5"/></svg></span><span class="dv-tx"><b>Thermohygro digital</b><small>Layar angka suhu &amp; RH</small></span><span class="dv-go" aria-hidden="true">+</span></button><button class="dv-opt" data-cal="dial" type="button"><span class="dv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 12l4-3M12 5.5v1.5M5.5 12H7M17 12h1.5"/></svg></span><span class="dv-tx"><b>Thermohygro jarum</b><small>Analog, dua jarum</small></span><span class="dv-go" aria-hidden="true">+</span></button><button class="dv-opt" data-cal="lig" type="button"><span class="dv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg></span><span class="dv-tx"><b>Termometer kaca</b><small>Liquid-in-glass, hanya suhu</small></span><span class="dv-go" aria-hidden="true">+</span></button><button class="dv-opt gaugeOnly" data-cal="gauge" type="button"><span class="dv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16a8 8 0 1 1 15 0"/><path d="M12 13l3.5-4"/><circle cx="12" cy="13" r="1.2"/></svg></span><span class="dv-tx"><b>Pengukur tekanan</b><small>Magnehelic</small></span><span class="dv-go" aria-hidden="true">+</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="fl dv-lists">
+      <div class="fl-sec"><div class="fl-aside"><h3>Thermohygrometer</h3><p>Profil layar digital yang sudah dikalibrasi.</p></div><div class="fl-body"><div class="list" id="devT"></div></div></div>
+      <div class="fl-sec"><div class="fl-aside"><h3>Thermohygro jarum</h3><p>Profil alat analog (jarum suhu dan RH).</p></div><div class="fl-body"><div class="list" id="devD"></div></div></div>
+      <div class="fl-sec"><div class="fl-aside"><h3>Termometer kaca</h3><p>Profil termometer liquid-in-glass.</p></div><div class="fl-body"><div class="list" id="devL"></div></div></div>
+      <div class="fl-sec gaugeOnly"><div class="fl-aside"><h3>Pengukur tekanan</h3><p>Profil Magnehelic untuk tekanan diferensial.</p></div><div class="fl-body"><div class="list" id="devG"></div></div></div>
+      <div class="fl-sec" id="aikSec"><div class="fl-aside"><h3>Belajar dari koreksi</h3><p>Magnehelic, thermohygro jarum, dan termometer kaca. Setiap alat belajar dari koreksi operator; koreksi baru dipakai bila terbukti lebih tepat.</p></div><div class="fl-body"><div class="list" id="devK"></div></div></div>
+      <div class="fl-sec" id="ltSec"><div class="fl-aside"><h3>AI pemeriksa</h3><p>AI kedua yang belajar dari kumpulan foto latihan: foto alat beserta angka yang sudah dipastikan operator dan ditandatangani SPV. Berlatih dan diuji otomatis setiap bulan di server. Versi yang lulus ujian baru dipakai setelah disetujui super admin. Tugasnya hanya memeriksa angka AI utama.</p></div><div class="fl-body">
+        <div id="aipBox"><p class="lim">Memuat…</p></div>
+        <details class="lt-unduh"><summary>Unduh kumpulan foto latihan (ZIP)</summary>
+        <div class="lt-rng"><div class="field"><label for="lt-dari">Dari bulan</label><input id="lt-dari" type="month"></div><div class="field"><label for="lt-sampai">Sampai bulan</label><input id="lt-sampai" type="month"></div></div>
+        <div class="lt-act"><button class="btn" id="ltHitung" type="button">Hitung foto</button><button class="btn primary" id="ltEkspor" type="button">Unduh ZIP</button></div>
+        <p class="lim" id="ltStatus" role="status"></p><div class="list" id="ltList"></div></details></div></div>
+    </div>
+  </section>
+
+    <!-- TANDA TANGAN SPV / DEPT HEAD -->
+  <section class="view" id="v-ttd" hidden>
+    <h2>Formulir yang perlu Anda tanda tangani</h2>
+    <p class="muted small" id="sg-intro"></p>
+    <div class="notice warn" id="sg-warn" hidden>Spesimen paraf Anda belum diunggah oleh admin, jadi Anda belum dapat menandatangani. Hubungi admin departemen Anda.</div>
+    <div class="list" id="sg-list"></div>
+    <div id="sg-detail" hidden>
+      <div class="formhead"><div><h2 id="sg-title" style="margin:0"></h2><div class="small muted" id="sg-info"></div></div><button class="btn" id="sg-back" style="flex:0 0 auto">Kembali ke daftar</button></div>
+      <p class="small muted">Satu tanda tangan berlaku untuk seluruh ruangan pada bulan ini. Periksa ringkasan berikut, dan unduh formulirnya bila perlu.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>No</th><th>Ruangan</th><th class="num">Tercatat</th><th class="num">Libur</th><th class="num">Tanpa catatan</th><th class="num">Alert</th><th class="num">Action</th><th class="num">Tanpa paraf</th></tr></thead>
+        <tbody id="sg-body"></tbody>
+      </table></div>
+      <div class="exportbar" style="margin-top:12px"><button class="btn" id="sg-pdf">Unduh PDF untuk diperiksa</button><button class="btn" id="sg-xlsx">Unduh Excel</button></div>
+      <fieldset style="margin-top:8px">
+        <legend>Tanda tangan</legend>
+        <div class="check"><input type="checkbox" id="sg-ok"><label for="sg-ok">Saya telah memeriksa seluruh formulir bulan ini.</label></div>
+        <div class="field"><label for="sg-pw">Password Anda (untuk menandatangani)</label><input id="sg-pw" type="password" autocomplete="current-password"></div>
+        <button class="btn primary" id="sg-go"></button>
+        <div class="status" id="sg-status" aria-live="polite"></div>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- OPERATOR -->
+  <section class="view" id="v-log" hidden>
+  <div class="notice" id="logIntro">Catatan otomatis tentang <b>siapa melakukan apa dan kapan</b> pada ruangan, akun, paraf, tanda tangan, alat dan AI, login, serta ekspor. Hanya admin yang dapat melihatnya, dan aplikasi tidak menyediakan cara mengubah atau menghapus log. Password tidak pernah dicatat.</div>
+  <div class="rcard rfilter lgfilter"><div class="row">
+      <div class="field au-per"><span class="flabel" id="au-per-lbl">Periode</span><div class="au-ym" role="group" aria-labelledby="au-per-lbl"><select id="au-year" aria-label="Tahun"></select><select id="au-mon" aria-label="Bulan"></select></div><input id="au-month" type="hidden"></div>
+      <div class="field"><label for="au-cat">Kategori</label><select id="au-cat"></select></div>
+      <div class="field"><label for="au-who">Pelaku</label><select id="au-who"></select></div>
+      <div class="field lgq"><label for="au-q">Cari</label><input id="au-q" type="search" placeholder="Ruangan, akun, kata kunci" autocomplete="off"></div>
+    </div></div>
+    <div class="rcard"><div class="exportbar"><button class="btn" id="logVerify" type="button">Verifikasi keutuhan log</button><button class="btn primary" id="logXlsx" type="button">Ekspor Excel</button><span class="small muted" id="logCount"></span></div></div>
+    <div class="notice" id="logSeal" hidden></div>
+  <div class="status" id="logStatus" aria-live="polite"></div>
+  <div class="tablewrap"><table id="logTable"><thead><tr><th>Waktu</th><th>Pelaku</th><th>Kejadian</th><th>Objek</th><th>Rincian</th><th aria-label="Keutuhan">&#10003;</th></tr></thead><tbody id="logBody"></tbody></table></div>
+    <div class="histmore" id="logMore" hidden><button class="btn" id="logMoreBtn" type="button"></button></div>
+</section>
+<section class="view" id="v-operator" hidden>
+    <h2>Operator dan spesimen paraf</h2>
+    <div class="notice warn" id="opLegacy" hidden>Belum ada akun yang ditandai <b>Admin</b>. Untuk sementara, akun berperan Operator yang dibuka oleh pemilik/editor halaman pratinjau dianggap admin. Tekan <b>Jadikan admin</b> pada akun Anda sendiri agar hanya akun bertanda Admin yang melihat menu Ruangan, Alat, dan Operator.</div>
+    <p class="muted small">Akun operator dan gambar paraf hanya dapat diubah oleh akun Editor atau Pemilik aplikasi. Setiap penggantian paraf tersimpan sebagai versi baru dengan nama dan waktu penyetuju; formulir bulan lalu tetap memakai paraf yang berlaku saat catatan dibuat.</p>
+    <fieldset class="fl opfl">
+      <legend>Tambah operator</legend>
+      <div class="fl-sec">
+        <div class="fl-aside"><h3>Data akun</h3><p>Nama dan NIK dipakai untuk login. Peran menentukan siapa yang mencatat, memeriksa (SPV), dan mengetahui (Dept Head).</p></div>
+        <div class="fl-body opform">
+          <div class="field f-name"><label for="op-name">Nama lengkap</label><input id="op-name" type="text" placeholder="Contoh: Andri Supriatna" autocomplete="off"></div>
+          <div class="field f-nik"><label for="op-no">NIK <span class="opt">(untuk login)</span></label><input id="op-no" type="text" autocomplete="off" placeholder="Contoh: 12345"></div>
+          <div class="field f-role"><label for="op-role">Peran</label><select id="op-role"><option value="operator">Operator</option><option value="spv">SPV / Officer (Diperiksa oleh)</option><option value="head">Dept Head (Diketahui oleh)</option></select></div>
+          <div class="field f-div" id="op-div-wrap" hidden><label for="op-div">Divisi SPV</label><select id="op-div"></select></div>
+          <div class="field f-dept"><span class="flabel">Departemen</span><div class="dept-fixed" id="op-dkey-lbl"></div><p class="fl-help">Mengikuti departemen yang sedang dikelola.</p></div>
+        </div>
+      </div>
+      <div class="fl-sec">
+        <div class="fl-aside"><h3>Password awal</h3><p>Operator wajib menggantinya saat pertama kali masuk.</p></div>
+        <div class="fl-body">
+          <div class="field"><label for="op-defpw">Password awal akun baru <span class="opt">(minimal 6 karakter)</span></label><input id="op-defpw" type="text" autocomplete="off" placeholder="Ketik password awal"><p class="fl-help">Tidak disimpan di aplikasi; isi lagi tiap membuka halaman ini. Operator lupa password? Tekan <b>Reset password</b> pada barisnya di daftar bawah.</p></div>
+        </div>
+      </div>
+      <div class="fl-foot opform-act"><div class="opadd-msg" id="opAddMsg" role="status" aria-live="polite"></div><button class="btn primary" id="opAdd" type="button">Tambah operator</button></div>
+    </fieldset>
+    <div class="rcard spxcard">
+      <div class="spx-cta">
+        <div class="spx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 16.5c1.2-2.6 2.2-2.8 2.6-1.4.3 1.1-.5 2 .6 1.6 1-.4 1.3-1.6 2.3-1 .6.4.8 1 1.5.8"/></svg></div>
+        <div class="spx-txt"><h3>Impor spesimen paraf dari PDF</h3><p class="small muted">Unggah lembar <b>Nama, Inisial &amp; Spesimen Paraf</b> hasil scan. AI memotong kolom <b>Paraf</b> saja (tanpa garis tabel dan tanpa tanda tangan), lalu mencocokkannya dengan nama akun di departemen ini. Anda memeriksa hasilnya sebelum disimpan. Operator baru di tengah tahun tetap bisa ditambah dan diunggah parafnya satu per satu lewat tombol <b>Unggah paraf</b>.</p></div>
+        <button class="btn primary" id="spx-pick" type="button">Pilih PDF spesimen</button><input type="file" id="spx-file" accept="application/pdf,.pdf,image/*" hidden>
+      </div>
+      <div class="status" id="spx-prog" aria-live="polite"></div>
+    </div>
+    <div class="status" id="opStatus" aria-live="polite"></div>
+    <div class="listtools"><input type="search" id="opListSearch" placeholder="Cari di daftar akun…" aria-label="Cari di daftar akun" autocomplete="off"></div>
+  <div id="superList"></div>
+  <div class="list roomlist" id="opList"></div>
+  <div class="histmore" id="opMore" hidden><button class="btn" id="opMoreBtn" type="button"></button></div>
+  </section>
+</div>
+</div>
+
+<!-- camera / reader -->
+<div class="cam" id="cam" hidden role="dialog" aria-label="Kamera">
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+      <video id="camVideo" playsinline muted autoplay></video>
+      <img id="camImg" alt="Foto yang diambil" hidden>
+      <svg id="ov" viewBox="0 0 300 400" preserveAspectRatio="none"></svg>
+      <div id="boxes"></div>
+      <div class="live" id="camLive" hidden></div>
+      <div class="camsg" id="camMsg" hidden></div>
+    </div>
+  </div>
+  <div class="ctl" id="ctl"></div>
+  <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
+</div>
+
+
+<!-- login -->
+<div id="login" class="loginwrap">
+  <div class="logincard" id="login-card">
+    <div class="lg-brand" aria-hidden="true">
+      <div class="lg-photo"></div>
+    </div>
+    <div class="lg-form-side" id="lg-side">
+      <div class="lg-pane lg-pane-login">
+        <div class="lg-logo"><svg class="gs-mark" viewBox="0 0 68.58 48.30" aria-hidden="true" focusable="false"><use href="#gsMark"/></svg><div><div class="lg-wm">CR<span class="gs-g">-</span>SENSE</div> <div class="lg-tag">Cleanroom Environmental Monitoring</div></div></div>
+      <h2>Masuk</h2>
+        <p class="muted small" id="lg-sub">Memuat daftar operator…</p>
+        <div id="lg-form" hidden>
+          <div class="field"><label for="lg-name">Nama atau NIK</label><input id="lg-name" type="text" placeholder="Ketik nama atau NIK Anda" autocomplete="off" autocapitalize="words" spellcheck="false"></div>
+          <div class="field"><label for="lg-pw">Password</label><input id="lg-pw" type="password" autocomplete="off"></div>
+          <label class="lg-remember" for="lg-rem"><input type="checkbox" id="lg-rem"><span>Ingat username &amp; password di perangkat ini</span></label>
+          <button class="btn primary" id="lg-go" style="width:100%">Masuk</button>
+        </div>
+        <div id="lg-setup" hidden>
+          <div class="field"><label for="su-name">Nama akun pertama</label><input id="su-name" type="text" autocomplete="off"></div>
+          <div class="field"><label for="su-pw">Password (minimal 6 karakter)</label><input id="su-pw" type="password" autocomplete="new-password"></div>
+          <button class="btn primary" id="su-go" style="width:100%">Buat akun</button>
+        </div>
+        <div class="lg-links"><button class="btn link" id="lg-forgot" type="button" hidden>Lupa password?</button><button class="btn link" id="lg-notme" type="button" hidden>Bukan Anda? Ganti akun</button></div>
+        <div class="status" id="lg-status" aria-live="polite"></div>
+      </div>
+      <div class="lg-pane lg-pane-forgot" aria-hidden="true">
+        <div class="fg-head"><span class="fg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg></span><h2>Lupa password</h2></div>
+        <div class="fg-card fg-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span>Password tidak bisa dilihat siapa pun, termasuk admin. Admin hanya bisa memberi <b>password sementara</b>.</span></div>
+        <div class="fg-card fg-steps-card">
+          <div class="fg-step"><b>1</b><span>Hubungi admin aplikasi</span></div>
+          <div class="fg-step"><b>2</b><span>Admin memberi password sementara</span></div>
+          <div class="fg-step"><b>3</b><span>Masuk, lalu buat password baru</span></div>
+        </div>
+        <div class="fg-card fg-note"><span>Admin terkunci? Minta admin lain mereset lewat menu Operator, atau hubungi pemilik aplikasi.</span></div>
+        <button class="btn fg-backbtn" id="fg-back" type="button">&larr; Kembali ke login</button>
+      </div>
+      <div class="lg-pane lg-pane-setpw" aria-hidden="true">
+        <h2>Buat password baru</h2>
+        <p class="muted small">Anda masuk dengan password sementara. Buat password sendiri sebelum melanjutkan, <span id="lgpw-whoami"></span>.</p>
+        <div class="field"><label for="lgpw-new">Password baru (minimal 6 karakter)</label><input id="lgpw-new" type="password" autocomplete="new-password"></div>
+        <div class="field"><label for="lgpw-new2">Ulangi password baru</label><input id="lgpw-new2" type="password" autocomplete="new-password"></div>
+        <button class="btn primary" id="lgpw-go" style="width:100%">Simpan</button>
+        <button class="btn link" id="lgpw-cancel" type="button" style="align-self:center">&larr; Batal, kembali ke login</button>
+        <div class="status" id="lgpw-status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<dialog id="cfDlg" aria-labelledby="cfTitle" aria-describedby="cfMsg"><div class="dlgbody cfbody"><h3 id="cfTitle">Konfirmasi</h3><p id="cfMsg"></p><div class="cfbtns"><button class="btn" id="cfNo" type="button">Batal</button><button class="btn primary" id="cfYes" type="button">Ya, lanjutkan</button></div></div></dialog>
+<dialog id="pwDlg"><div class="dlgbody">
+  <h2 id="pwTitle">Ganti password</h2>
+  <p class="small muted" id="pwHint"></p>
+  <div class="field" id="pwOldRow"><label for="pw-old">Password saat ini</label><input id="pw-old" type="password" autocomplete="current-password"></div>
+  <div class="field"><label for="pw-new">Password baru (minimal 6 karakter)</label><input id="pw-new" type="password" autocomplete="new-password"></div>
+  <div class="field"><label for="pw-new2">Ulangi password baru</label><input id="pw-new2" type="password" autocomplete="new-password"></div>
+  <div class="status" id="pw-status" aria-live="polite"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="pw-cancel" style="flex:0 0 auto">Batal</button><button class="btn primary" id="pw-ok" style="flex:0 0 auto">Simpan password</button></div>
+</div></dialog>
+<dialog id="rpDlg"><div class="dlgbody">
+  <h2 id="rp-title">Reset password</h2>
+  <div id="rp-form">
+    <p class="small muted">Password lama tidak bisa dilihat atau dipulihkan siapa pun. Reset menggantinya dengan <b>password sementara</b> yang Anda tentukan di bawah. Saat masuk berikutnya, operator wajib membuat password baru sendiri.</p>
+    <div class="field"><label for="rp-pw">Password sementara (minimal 6 karakter)</label><div class="pwrow"><input id="rp-pw" type="text" autocomplete="off"><button class="btn" id="rp-gen" type="button">Buat otomatis</button></div></div>
+    <div class="status" id="rp-status" aria-live="polite"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="rp-cancel" type="button" style="flex:0 0 auto">Batal</button><button class="btn primary" id="rp-go" type="button" style="flex:0 0 auto">Reset password</button></div>
+  </div>
+  <div id="rp-done" hidden>
+    <p>Password <b id="rp-who"></b> sudah direset. Berikan password sementara ini <b>langsung</b> kepada yang bersangkutan:</p>
+    <div class="tpbox"><b class="tp" id="rp-shown"></b></div>
+    <p class="small muted">Password ini hanya tampil sekarang dan tidak disimpan. Saat masuk, operator diminta membuat password baru sendiri.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="rp-copy" type="button" style="flex:0 0 auto">Salin</button><button class="btn primary" id="rp-close" type="button" style="flex:0 0 auto">Selesai</button></div>
+  </div>
+</div></dialog>
+<dialog id="avDlg"><div class="dlgbody">
+  <h2>Ganti avatar</h2>
+  <p class="small muted">Foto ini hanya menjadi tampilan akun Anda di aplikasi. Ini bukan pengganti paraf.</p>
+  <div class="av-wrap"><div class="av-stage" id="avStage"><img id="avImg" alt="Avatar saat ini" hidden><div id="avInit" class="av-init"></div><canvas id="avCanvas" width="240" height="240" hidden tabindex="0" aria-label="Pratinjau avatar. Geser atau gunakan tombol panah untuk mengatur posisi."></canvas></div></div>
+  <div id="avCtl" hidden>
+    <div class="field"><label for="av-zoom">Perbesar: <b id="av-zoomv">1.0×</b></label><input type="range" id="av-zoom" min="1" max="3" step="0.05" value="1"></div>
+    <p class="small muted" style="margin:0 0 6px">Geser foto pada lingkaran untuk mengatur posisinya.</p>
+  </div>
+  <div class="row" style="margin:6px 0 0">
+    <button class="btn" id="av-pick" type="button" style="flex:1 1 140px">Pilih foto</button>
+    <button class="btn" id="av-del" type="button" style="flex:1 1 140px" hidden>Hapus avatar</button>
+    <input type="file" id="av-file" accept="image/*" hidden>
+  </div>
+  <div class="status" id="av-status" aria-live="polite"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="av-cancel" type="button" style="flex:0 0 auto">Batal</button><button class="btn primary" id="av-save" type="button" style="flex:0 0 auto" disabled>Simpan</button></div>
+</div></dialog>
+<dialog id="pfDlg"><div class="dlgbody">
+  <h2 id="pf-title">Spesimen paraf</h2>
+  <p class="small muted">Unggah gambar paraf dari spesimen yang terdaftar di QA, satu paraf per gambar. Latar dihapus otomatis; bentuk goresan dan warna tinta dipertahankan.</p>
+  <div class="field"><input type="file" id="pf-file" accept="image/*" aria-label="Gambar paraf"></div>
+  <div id="pf-prev" hidden>
+    <div class="pfgrid">
+      <figure><div class="box"><img id="pf-orig" alt="Scan asli"></div>Scan asli</figure>
+      <figure><div class="box chk"><img id="pf-clean" alt="Hasil pembersihan"></div>Hasil (latar dihapus)</figure>
+      <figure><div class="box pfcell"><img id="pf-cell" alt="Ukuran di kolom Paraf"></div>Ukuran di kolom Paraf</figure>
+    </div>
+    <div class="field"><label for="pf-gain">Kepekatan garis: <b id="pf-gainv">1.2</b></label><input type="range" id="pf-gain" min="0.8" max="2" step="0.1" value="1.2"></div>
+    <div class="check"><input type="checkbox" id="pf-ok"><label for="pf-ok">Sudah dibandingkan dengan spesimen terdaftar di QA dan sesuai.</label></div>
+  </div>
+  <div class="status" id="pf-status" aria-live="polite"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="pf-cancel" style="flex:0 0 auto">Batal</button><button class="btn primary" id="pf-save" style="flex:0 0 auto" disabled>Setujui &amp; aktifkan</button></div>
+</div></dialog>
+<dialog id="spxDlg" aria-labelledby="spx-title"><div class="spxbody">
+  <div class="spx-head"><div><h2 id="spx-title">Periksa hasil impor paraf</h2><p class="small muted" id="spx-sub"></p></div><button class="btn" id="spx-rematch" type="button">Cocokkan ulang</button></div>
+  <div class="spx-sum" id="spx-sum"></div>
+  <p class="small muted spx-help">Bandingkan <b>nama di PDF</b> dengan <b>akun tujuan</b> di setiap baris. Baris "Perlu dicek" belum dicentang: pilih akun yang benar lalu centang <b>Simpan</b>. Setiap paraf tersimpan sebagai versi baru; formulir bulan lalu tetap memakai paraf lama.</p>
+  <div class="notice warn" id="spx-dupmsg" hidden>Ada akun yang dipilih untuk lebih dari satu baris. Perbaiki pilihannya dulu.</div>
+  <div class="spx-list" id="spx-list"></div>
+  <div class="spx-foot">
+    <div class="check"><input type="checkbox" id="spx-ok"><label for="spx-ok">Saya sudah mencocokkan nama dan paraf dengan lembar spesimen asli.</label></div>
+    <div class="status" id="spx-status" aria-live="polite"></div>
+    <div class="spx-btns"><button class="btn" id="spx-cancel" type="button">Batal</button><button class="btn primary" id="spx-save" type="button" disabled>Simpan paraf</button></div>
+  </div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<!-- Formulir resmi CRS-F01 (Excel asli & halaman PDF-nya) sebagai cetakan ekspor -->
+<script type="text/plain" id="tpl-xlsx" data-src="assets/templates/CRS-F01.xlsx?v=d5e179c88b"></script>
+<script type="text/plain" id="tpl-rekap" data-src="assets/templates/CRS-F02-rekap-tahunan.xlsx?v=dd75e586e7"></script>
+<script type="text/plain" id="tpl-pdf" data-src="assets/templates/CRS-F01.pdf?v=7d9cd1a2a5"></script>
+<dialog id="lightbox"><div class="dbar"><span id="lbCap"></span><button class="btn" id="lbClose">Tutup</button></div><img id="lbImg" alt=""></dialog>
+
+<script src="js/penghubung-server.js?v=4b6a90310a"></script>
+<script src="js/app/01-dasar.js?v=4bbc01eddf"></script>
+<script src="js/app/02-mesin-baca-ai.js?v=e90d20d6d4"></script>
+<script src="js/app/03-menu-dan-ruangan.js?v=49748ea396"></script>
+<script src="js/app/04-simpan-catatan.js?v=d47f515f8b"></script>
+<script src="js/app/05-kamera.js?v=6c033175b9"></script>
+<script src="js/app/06-belajar-ai.js?v=d6e79925fd"></script>
+<script src="js/app/07-alat-dan-ruangan.js?v=5fda183d69"></script>
+<script src="js/app/08-riwayat-ekspor.js?v=62513e4ac1"></script>
+<script src="js/app/09-akun-login.js?v=1e1a6e9435"></script>
+<script src="js/app/10-dashboard.js?v=d24a3cdc18"></script>
+<script src="js/app/11-paraf-tanda-tangan.js?v=3282803e10"></script>
+<script src="js/app/12-tema-avatar-log.js?v=8814a63fc8"></script>
+<script src="js/app/13-efek-tampilan.js?v=34ce5d8916"></script>
+<script src="js/app/14-departemen.js?v=204dbe4d58"></script>
+<script src="js/app/15-mulai.js?v=af97abd0a2"></script>
+<script src="js/app/16-super-admin-dan-kaca.js?v=949659b761"></script>
+</body>
+</html>

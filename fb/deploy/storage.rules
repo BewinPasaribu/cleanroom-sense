@@ -1,0 +1,16 @@
+rules_version = '2';
+// CleanRoom Sense — foto instrumen. Hanya akun login yang sah; foto tidak bisa ditimpa atau dihapus.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function sah() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/uids/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/acct/$(firestore.get(/databases/(default)/documents/uids/$(request.auth.uid)).data.op)).data.uid == request.auth.uid;
+    }
+    match /foto/{bulan}/{file} {
+      allow read: if sah();
+      allow create: if sah() && request.resource.size < 4 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow update, delete: if false;
+    }
+  }
+}

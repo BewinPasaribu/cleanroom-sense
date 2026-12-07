@@ -1,0 +1,13 @@
+{
+  "name": "gsense",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CleanRoom Sense: pencatatan suhu, RH dan tekanan ruang dari foto alat ukur. Aplikasi web + server Node.js tanpa pustaka pihak ketiga.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/server.mjs"
+  }
+}

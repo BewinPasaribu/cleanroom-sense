@@ -1,0 +1,146 @@
+rules_version = '2';
+// CleanRoom Sense — aturan keamanan Firestore
+// Prinsip: hanya akun yang login dan aktif yang bisa membaca; data induk hanya diubah admin departemennya;
+// catatan hanya bisa DITAMBAH atas nama sendiri, di departemen sendiri, dengan jam server; tanda tangan sesuai
+// peran & departemen dan wajib password ulang; log aktivitas tidak bisa diubah/dihapus; password tidak pernah di database.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signed()   { return request.auth != null; }
+    function P(c, id)   { return /databases/$(database)/documents/$(c)/$(id); }
+    function hasMap()   { return signed() && exists(P('uids', request.auth.uid)); }
+    function myOp()     { return get(P('uids', request.auth.uid)).data.op; }
+    function acct()     { return get(P('acct', myOp())).data; }
+    function me()       { return get(P('operators', myOp())).data; }
+    // akun sah: terpetakan ke operator, akun login terbaru (bukan akun lama sebelum reset), dan operator aktif
+    function valid()    { return hasMap() && acct().uid == request.auth.uid && me().get('active', true) != false; }
+    // boleh menulis data: sudah mengganti password sementara
+    function validData(){ return valid() && acct().get('mustChange', false) == false; }
+    function admin()    { return validData() && (me().get('admin', false) == true || me().get('super', false) == true); }
+    function role()     { return me().get('role', 'operator'); }
+    function myDept()   { return me().get('dkey', 'prod'); }
+    // lintas departemen: super admin, dan admin Pharma (di aplikasi admin Pharma = super admin bila belum ada super admin)
+    function wide()     { return admin() && (me().get('super', false) == true || myDept() == 'prod'); }
+    function opDoc(op)  { return get(P('operators', op)).data; }
+    // admin departemen hanya mengelola akun departemennya sendiri dan tidak bisa menyentuh super admin
+    function canManage(op) {
+      return admin() && (wide() || !exists(P('operators', op))
+        || (opDoc(op).get('dkey', 'prod') == myDept() && opDoc(op).get('super', false) != true));
+    }
+    // koleksi per departemen: "records" = Pharma, "records_qc" = QC, dst.
+    function deptOfName(n) { return n.split('_').size() == 2 ? n.split('_')[1] : 'prod'; }
+    // login/password dimasukkan ulang dalam 10 menit terakhir (dipakai untuk tanda tangan)
+    function recent()   { return request.auth.token.auth_time > request.time.toMillis() / 1000 - 600; }
+    function booted()   { return exists(P('meta', 'boot')); }
+    // pembuatan akun pertama: hanya selama aplikasi belum punya akun, dalam satu paket tulis bersama meta/boot
+    function booting()  { return signed() && !booted() && existsAfter(P('meta', 'boot')); }
+    function unchanged(){ return request.resource.data == resource.data; }
+
+    // ---------- login ----------
+    match /meta/{d} {
+      allow get: if true;
+      allow create: if d == 'boot' && booting();
+      allow update, delete, list: if false;
+    }
+    match /logins/{h} {               // hash(nama/NIK) -> alamat login; bisa dicek sebelum login, tidak bisa didaftar
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if booting() || canManage(request.resource.data.op);
+      allow delete: if resource == null || canManage(resource.data.op);
+    }
+    match /uids/{uid} {
+      allow get: if signed() && (request.auth.uid == uid || admin());
+      allow list: if false;
+      allow create: if (booting() && request.auth.uid == uid) || canManage(request.resource.data.op);
+      allow update, delete: if false;
+    }
+    match /acct/{op} {
+      allow get: if valid() && (myOp() == op || admin());
+      allow list: if admin();
+      allow create, update: if booting() || canManage(op);
+      // pengguna sendiri hanya boleh menandai password sementara sudah diganti
+      allow update: if valid() && myOp() == op
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mustChange', 'changedAt'])
+        && request.resource.data.mustChange == false;
+      allow delete: if false;
+    }
+
+    // ---------- data induk ----------
+    match /operators/{op} {
+      allow read: if valid();
+      // admin departemen: hanya akun di departemennya, tidak bisa membuat/menjadi super admin atau memindah departemen
+      allow create: if booting() || wide()
+        || (admin() && request.resource.data.get('dkey', 'prod') == myDept() && request.resource.data.get('super', false) != true);
+      allow update: if wide()
+        || (canManage(op) && request.resource.data.get('dkey', 'prod') == myDept() && request.resource.data.get('super', false) != true);
+      allow delete: if canManage(op);
+    }
+    match /config/{d}  { allow read: if valid(); allow write: if wide() || (admin() && deptOfName(d) == myDept()); }
+    match /parafs/{d}  { allow read: if valid(); allow create, update: if canManage(d.split('_')[0]); allow delete: if false; }
+
+    // ---------- catatan, tanda tangan, log (koleksi per departemen) ----------
+    match /{col}/{id} {
+      function isRec()  { return col.matches('records(_[a-z0-9]+)?'); }
+      function isSign() { return col.matches('signoffs(_[a-z0-9]+)?'); }
+      function isAudit(){ return col.matches('audit(_[a-z0-9]+)?'); }
+      function d()      { return request.resource.data; }
+      function lastE()  { return d().entries[d().entries.size() - 1]; }
+      // catatan baru: atas nama akun yang login, di departemen sendiri (admin Pharma/super admin boleh semua),
+      // dan jam pembuatannya (ms) dekat dengan jam server (tidak bisa dimundurkan/dimajukan dari HP)
+      function newEntryOk() {
+        return lastE().operatorId == myOp()
+          && (deptOfName(col) == myDept() || wide())
+          && lastE().ms is int && math.abs(lastE().ms - request.time.toMillis()) < 1800000;
+      }
+
+      // log aktivitas sebelum login: hanya "login gagal/terkunci" dengan bentuk & ukuran tetap
+      function auditShape() {
+        return d().keys().hasOnly(['id', 't', 'day', 'month', 'by', 'act', 'obj', 'det', 'h']) && d().id == id
+          && d().by.keys().hasOnly(['id', 'name', 'role']) && d().obj.keys().hasOnly(['k', 'id', 'label'])
+          && d().by.id is string && d().by.id.size() < 80 && d().by.name is string && d().by.name.size() < 80
+          && d().obj.id is string && d().obj.id.size() < 80 && d().obj.label is string && d().obj.label.size() < 80
+          && d().det.keys().hasOnly(['percobaan']) && d().h is string && d().h.size() < 100;
+      }
+
+      allow read: if (isRec() || isSign() || isAudit()) && valid();
+
+      allow create: if isRec() && validData() && d().entries is list && d().entries.size() == 1 && newEntryOk();
+      allow update: if isRec() && validData()
+        && d().entries.size() == resource.data.entries.size() + 1
+        && d().entries[0:resource.data.entries.size()] == resource.data.entries
+        && d().roomId == resource.data.roomId && d().month == resource.data.month
+        && newEntryOk();
+
+      // tanda tangan: SPV membuat, Dept Head menambahkan; departemen sendiri; keduanya wajib memasukkan password ulang
+      allow create: if isSign() && validData() && recent() && role() == 'spv' && deptOfName(col) == myDept()
+        && d().spv.opId == myOp() && !('head' in d())
+        && (!('div' in d()) || me().get('div', '') == d().div);
+      allow update: if isSign() && validData() && recent() && role() == 'head' && deptOfName(col) == myDept()
+        && !('head' in resource.data)
+        && d().diff(resource.data).affectedKeys().hasOnly(['head'])
+        && d().head.opId == myOp();
+
+      // log aktivitas: hanya bisa ditambah
+      allow create: if isAudit() && ((validData() && d().by.id == myOp())
+        || (d().act in ['login.fail', 'login.lock'] && auditShape()));
+      allow update: if isAudit() && unchanged();
+
+      allow delete: if false;
+    }
+
+    // ---------- AI pembaca, foto, kehadiran, avatar ----------
+    match /models/{d}   { allow read: if valid(); allow create, update: if validData(); allow delete: if admin(); }
+    match /train/{d}    { allow read: if valid(); allow create, update: if validData(); allow delete: if admin(); }
+    // foto instrumen (mode paket gratis): hanya bisa ditambah, tidak bisa diubah/dihapus
+    match /foto/{id} {
+      allow read: if valid();
+      allow create: if validData() && request.resource.data.b64 is string && request.resource.data.b64.size() < 1000000
+        && request.resource.data.by == request.auth.uid;
+      allow update, delete: if false;
+    }
+    match /stats/{d}    { allow read: if valid(); allow write: if validData(); }
+    match /presence/{op}{ allow read: if valid(); allow write: if valid() && op == myOp(); }
+    match /avatars/{op} { allow read: if valid(); allow write: if valid() && (op == myOp() || canManage(op)); }
+    match /avthumb/{op} { allow read: if valid(); allow write: if valid() && (op == myOp() || canManage(op)); }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "port": 8080,
+  "host": "0.0.0.0",
+  "data": "./data",
+  "tls": null,
+  "proxy": false,
+  "kuotaFotoGB": 20,
+  "cadanganDiskMB": 1024,
+  "retensiFoto": {
+    "tahun": 5
+  },
+  "periksaFoto": {
+    "jadwal": {
+      "tanggal": 1,
+      "jam": 3
+    },
+    "mati": false
+  },
+  "aiPemeriksa": {
+    "jadwal": {
+      "tanggal": 1,
+      "jam": 2
+    },
+    "minLatih": 200,
+    "minUji": 50,
+    "maksContoh": 3000,
+    "mati": false,
+    "memoriMB": 768
+  }
+}

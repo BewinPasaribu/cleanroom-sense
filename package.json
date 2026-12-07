@@ -1,0 +1,17 @@
+{
+  "name": "cleanroom-sense",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cleanroom environmental monitoring: record temperature, RH and differential pressure from photos of the room's instruments.",
+  "author": "Bewin Pasaribu",
+  "scripts": {
+    "build": "bash build.sh"
+  },
+  "dependencies": {
+    "exceljs": "4.4.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "3.11.174",
+    "acorn": "8.15.0",
+    "acorn-walk": "8.3.4"
+  }
+}

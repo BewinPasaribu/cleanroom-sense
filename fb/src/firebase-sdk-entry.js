@@ -1,0 +1,6 @@
+import { initializeApp } from "firebase/app";
+import { getAuth, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, updatePassword, reauthenticateWithCredential, EmailAuthProvider, connectAuthEmulator } from "firebase/auth";
+import { initializeFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, where, limit, getDocs, arrayUnion, increment, writeBatch, connectFirestoreEmulator } from "firebase/firestore";
+import { getStorage, ref as sref, uploadBytes, getDownloadURL, connectStorageEmulator } from "firebase/storage";
+// Firebase SDK (v12) dikemas jadi satu berkas, dipakai oleh js/firebase-adapter.js
+window.FirebaseSDK = { initializeApp, getAuth, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, updatePassword, reauthenticateWithCredential, EmailAuthProvider, connectAuthEmulator, initializeFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, where, limit, getDocs, arrayUnion, increment, writeBatch, connectFirestoreEmulator, getStorage, sref, uploadBytes, getDownloadURL, connectStorageEmulator };

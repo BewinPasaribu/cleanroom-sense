@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CleanRoom Sense · Uji mesin baca</title>
+<link rel="stylesheet" href="uji.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">CleanRoom Sense · PERCOBAAN</p>
+    <h1>Uji mesin baca baru</h1>
+    <p class="lead">Foto alat dari jarak dan sudut berapa pun, tanpa kalibrasi. Halaman ini tidak menyimpan data dan tidak mengubah aplikasi utama.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-foto">
+    <h2 id="h-foto">1. Pilih alat, lalu foto</h2>
+    <div class="seg" role="radiogroup" aria-label="Jenis alat">
+      <label><input type="radio" name="alat" value="gauge" checked><span>Magnehelic</span></label>
+      <label><input type="radio" name="alat" value="dial"><span>Thermohygro jarum</span></label>
+      <label><input type="radio" name="alat" value="glass"><span>Termometer kaca</span></label>
+      <label><input type="radio" name="alat" value="led"><span>Controller LED</span></label>
+      <label><input type="radio" name="alat" value="lcd"><span>Thermohygro digital</span></label>
+    </div>
+    <p id="alatNote" class="note"></p>
+    <div class="btns">
+      <label class="btn primary" for="fCam">Buka kamera</label>
+      <input id="fCam" type="file" accept="image/*" capture="environment" hidden>
+      <label class="btn" for="fPick">Pilih foto</label>
+      <input id="fPick" type="file" accept="image/*" hidden>
+    </div>
+    <p id="status" class="status" role="status">Menyiapkan mesin baca…</p>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+  </section>
+
+  <section class="card" id="resCard" hidden aria-labelledby="h-hasil">
+    <h2 id="h-hasil">2. Hasil baca</h2>
+    <div class="frame"><canvas id="view"></canvas></div>
+    <div id="resList" class="reslist"></div>
+    <p id="rNote" class="note"></p>
+    <div class="truth">
+      <p class="lbl">Nilai sebenarnya di alat (isi untuk membandingkan)</p>
+      <div id="truthRows" class="truthrows"></div>
+      <button id="tSave" class="btn" type="button">Catat</button>
+    </div>
+  </section>
+
+  <section class="card" id="logCard" hidden aria-labelledby="h-log">
+    <h2 id="h-log">3. Catatan uji sesi ini</h2>
+    <div class="tablewrap"><table><thead><tr><th>No</th><th>Alat</th><th>AI</th><th>Asli</th><th>Selisih</th><th>Yakin</th><th>Detik</th></tr></thead><tbody id="logBody"></tbody></table></div>
+    <p id="logSum" class="note"></p>
+    <div class="btns"><button id="copyBtn" class="btn" type="button">Salin catatan</button></div>
+    <textarea id="copyBox" class="copybox" readonly hidden aria-label="Catatan uji untuk disalin"></textarea>
+  </section>
+
+  <p class="foot">Mesin baca berjalan di HP ini. Foto tidak dikirim ke mana pun. Pembaca tulisan: PaddleOCR (Apache-2.0) dengan ONNX Runtime (MIT).</p>
+</main>
+<script src="../ai/ort.min.js"></script>
+<script src="../ai/gsocr.js"></script>
+<script src="../ai/gslcd.js"></script>
+<script src="gsled.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

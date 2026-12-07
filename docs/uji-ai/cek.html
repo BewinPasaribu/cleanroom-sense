@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CleanRoom Sense · Cek mesin baca</title>
+<link rel="stylesheet" href="uji.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="eyebrow">CleanRoom Sense · UNTUK TIM IT</p>
+    <h1>Cek mesin baca setelah pindah server</h1>
+    <p class="lead">Halaman ini membaca 6 foto contoh yang ikut dalam paket dan membandingkannya dengan nilai yang seharusnya. Jalankan setelah deploy, dan sekali di tiap jenis HP yang dipakai operator.</p>
+  </header>
+  <section class="card">
+    <h2>1. Jalankan</h2>
+    <div class="btns"><button id="go" class="btn primary" type="button">Jalankan cek</button></div>
+    <p id="status" class="status" role="status">Menyiapkan…</p>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+  </section>
+  <section class="card" id="resCard" hidden>
+    <h2>2. Hasil</h2>
+    <p class="val"><b id="sum">—</b><em id="verdict" class="chip"></em></p>
+    <div class="tablewrap"><table><thead><tr><th>Foto</th><th>Hasil</th><th>Terbaca</th><th>Seharusnya</th><th>Detik</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="env" class="note"></p>
+    <div class="btns"><button id="copyBtn" class="btn" type="button">Salin hasil</button></div>
+    <textarea id="copyBox" class="copybox" readonly hidden aria-label="Hasil cek untuk disalin"></textarea>
+  </section>
+  <p class="foot">Bila ada yang GAGAL: pastikan folder ai/ ter-upload utuh (lihat sidik berkas di dokumen 03), berkas .wasm disajikan sebagai application/wasm, dan aturan keamanan situs mengizinkan 'wasm-unsafe-eval'.</p>
+</main>
+<script src="../ai/ort.min.js"></script>
+<script src="../ai/gsocr.js"></script>
+<script src="cek.js"></script>
+</body>
+</html>

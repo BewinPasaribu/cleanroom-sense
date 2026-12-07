@@ -1,0 +1,34 @@
+{
+  "det.onnx": {
+    "bytes": 4745517,
+    "sha256": "30a86f5731181461d08021402766601e4302a9b9b9666be8aff402696339cdff"
+  },
+  "gslcd.js": {
+    "bytes": 29816,
+    "sha256": "2db9b1179e6cc92828fcda75b83f6db5234503ba1965e7a6f1552cf4448b1b86"
+  },
+  "gsocr.js": {
+    "bytes": 35756,
+    "sha256": "d63e3c59ea858421731def97b4e0948a0f230e4d48e84a0d4b7ccb257dae1325"
+  },
+  "keys.txt": {
+    "bytes": 26249,
+    "sha256": "28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7"
+  },
+  "ort-wasm-simd.wasm": {
+    "bytes": 10551547,
+    "sha256": "6783fcd6647ce1b426a527c31412a9c40894552faa609e9c931b3239a3438071"
+  },
+  "ort-wasm.wasm": {
+    "bytes": 9726745,
+    "sha256": "969afd00c79afead28a90b6acd01bd64abe4b5ac8bc9650c3dee3aefc6e0cea6"
+  },
+  "ort.min.js": {
+    "bytes": 542655,
+    "sha256": "88490a46ffcbdb497d7c11402f6b6d39a97f00185f641f0d0a946556ce931752"
+  },
+  "rec.onnx": {
+    "bytes": 10822323,
+    "sha256": "06b3e6af6c59a1ba5d53790ed8c2e4b2de389870b6cf5a97f349f3412cb269c0"
+  }
+}

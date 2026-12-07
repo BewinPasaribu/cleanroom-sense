@@ -1,0 +1,9 @@
+node_modules/
+out/
+data/
+konfig.json
+*.log
+.DS_Store
+tests/img/
+tests/out/
+tests/shots/
