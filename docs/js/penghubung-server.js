@@ -65,7 +65,7 @@
     const b = document.createElement("div");
     b.setAttribute("role", "note");
     b.style.cssText = "position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99999;background:#0E1B33;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px)";
-    b.innerHTML = '<span>Mode demo · data contoh tersimpan di browser Anda</span><button type="button" style="all:unset;cursor:pointer;color:#F4BF3F;font-weight:700">Reset</button><button type="button" aria-label="Tutup" style="all:unset;cursor:pointer;opacity:.7">✕</button>';
+    b.innerHTML = '<span>Mode demo · masuk dengan <b>Admin Demo</b> / <b>demo1234</b> · data hanya di browser Anda</span><button type="button" style="all:unset;cursor:pointer;color:#F4BF3F;font-weight:700">Reset</button><button type="button" aria-label="Tutup" style="all:unset;cursor:pointer;opacity:.7">✕</button>';
     const [, rs, x] = b.children; rs.onclick = () => window.CRS_DEMO_RESET(); x.onclick = () => b.remove();
     document.body.appendChild(b);
   });
