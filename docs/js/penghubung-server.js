@@ -70,3 +70,22 @@
     document.body.appendChild(b);
   });
 })();
+
+// Demo: tampilkan dan isikan akun demo di layar masuk
+(function () {
+  const NAMA = "Admin Demo", PW = "demo1234";
+  function isi() {
+    const n = document.getElementById("lg-name"), p = document.getElementById("lg-pw");
+    if (!n || !p || !n.offsetParent) return;
+    if (!document.getElementById("crs-demo-akun")) {
+      const d = document.createElement("div");
+      d.id = "crs-demo-akun";
+      d.style.cssText = "margin:0 0 12px;padding:10px 12px;border-radius:10px;background:rgba(244,191,63,.14);border:1px solid rgba(244,191,63,.5);font-size:13px;line-height:1.45";
+      d.innerHTML = 'Akun demo · Demo account<br>Nama: <b>' + NAMA + '</b> &nbsp; Password: <b>' + PW + '</b>';
+      n.closest("label, .field, div").parentNode.insertBefore(d, n.closest("label, .field, div"));
+    }
+    if (!n.dataset.crsIsi && !n.value) { n.value = NAMA; p.value = PW; n.dataset.crsIsi = "1";
+      n.dispatchEvent(new Event("input", { bubbles: true })); p.dispatchEvent(new Event("input", { bubbles: true })); }
+  }
+  setInterval(isi, 700);
+})();
