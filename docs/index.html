@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta name="gsense-version" content="1.0 · Des 2026">
+<meta name="gsense-version" content="1.1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CleanRoom Sense</title>
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=3a5a83506b">
 <link rel="stylesheet" href="assets/fonts/huruf.css?v=544d1d01ca">
 <script src="js/tema-awal.js?v=54f2fb648c"></script>
+<script src="js/bahasa.js?v=1a4c9754c9"></script>
 <link rel="stylesheet" href="css/gsense.css?v=e4366ee3fe">
 </head>
 <body>
@@ -53,7 +54,7 @@
   <div class="main">
   <div class="gs-bar" id="gsBar" aria-live="polite">
     <div class="gsb-hi"><span class="gsb-av" id="gsbAv">–</span><span>Selamat datang, <b id="gsbName"></b></span></div>
-    <div class="gsb-ai" title="Info pemantauan"><i class="gsb-dot"></i><span id="gsbMsg"></span><span class="gsb-caret"></span></div>
+    <div class="gsb-ai" title="Info pemantauan"><i class="gsb-dot"></i><span id="gsbMsg" translate="no"></span><span class="gsb-caret"></span></div>
     <div class="gsb-clock"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg><span id="gsbClock"></span></div>
   </div>
   <header class="top">
@@ -504,10 +505,10 @@
 <!-- Formulir resmi CRS-F01 (Excel asli & halaman PDF-nya) sebagai cetakan ekspor -->
 <script type="text/plain" id="tpl-xlsx" data-src="assets/templates/CRS-F01.xlsx?v=d5e179c88b"></script>
 <script type="text/plain" id="tpl-rekap" data-src="assets/templates/CRS-F02-rekap-tahunan.xlsx?v=dd75e586e7"></script>
-<script type="text/plain" id="tpl-pdf" data-src="assets/templates/CRS-F01.pdf?v=7d9cd1a2a5"></script>
+<script type="text/plain" id="tpl-pdf" data-src="assets/templates/CRS-F01.pdf?v=a18b5f9983"></script>
 <dialog id="lightbox"><div class="dbar"><span id="lbCap"></span><button class="btn" id="lbClose">Tutup</button></div><img id="lbImg" alt=""></dialog>
 
-<script src="js/penghubung-server.js?v=4b6a90310a"></script>
+<script src="js/penghubung-server.js?v=1abfd6f997"></script>
 <script src="js/app/01-dasar.js?v=4bbc01eddf"></script>
 <script src="js/app/02-mesin-baca-ai.js?v=e90d20d6d4"></script>
 <script src="js/app/03-menu-dan-ruangan.js?v=49748ea396"></script>
@@ -523,6 +524,6 @@
 <script src="js/app/13-efek-tampilan.js?v=34ce5d8916"></script>
 <script src="js/app/14-departemen.js?v=204dbe4d58"></script>
 <script src="js/app/15-mulai.js?v=af97abd0a2"></script>
-<script src="js/app/16-super-admin-dan-kaca.js?v=949659b761"></script>
+<script src="js/app/16-super-admin-dan-kaca.js?v=58511548e5"></script>
 </body>
 </html>

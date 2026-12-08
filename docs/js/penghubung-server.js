@@ -65,8 +65,12 @@
     const b = document.createElement("div");
     b.setAttribute("role", "note");
     b.style.cssText = "position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99999;background:#0E1B33;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px)";
-    b.innerHTML = '<span>Mode demo · masuk dengan <b>Admin Demo</b> / <b>demo1234</b> · data hanya di browser Anda</span><button type="button" style="all:unset;cursor:pointer;color:#F4BF3F;font-weight:700">Reset</button><button type="button" aria-label="Tutup" style="all:unset;cursor:pointer;opacity:.7">✕</button>';
-    const [, rs, x] = b.children; rs.onclick = () => window.CRS_DEMO_RESET(); x.onclick = () => b.remove();
+    b.setAttribute("translate", "no");
+    const T = { id: ['Mode demo · masuk dengan <b>Admin Demo</b> / <b>demo1234</b> · data hanya di browser Anda', 'Tutup'], en: ['Demo mode · sign in with <b>Admin Demo</b> / <b>demo1234</b> · data stays in your browser', 'Close'] };
+    b.innerHTML = '<span></span><button type="button" style="all:unset;cursor:pointer;color:#F4BF3F;font-weight:700">Reset</button><button type="button" style="all:unset;cursor:pointer;opacity:.7">✕</button>';
+    const [tx, rs, x] = b.children; rs.onclick = () => window.CRS_DEMO_RESET(); x.onclick = () => b.remove();
+    const paint = () => { const t = T[(window.GSI18N && GSI18N.lang) === "en" ? "en" : "id"]; tx.innerHTML = t[0]; x.setAttribute("aria-label", t[1]); };
+    paint(); window.addEventListener("gs-lang", paint);
     document.body.appendChild(b);
   });
 })();

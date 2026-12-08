@@ -65,6 +65,10 @@ for tid, fn in TPL.items():
 small = re.search(r"<script>(try\{var __t=localStorage.*?)</script>", s, re.S)
 w("js/tema-awal.js", "/* pasang tema (terang/gelap) sebelum halaman tampil, agar tidak berkedip */\n" + small.group(1).strip() + "\n")
 s = s.replace(small.group(0), '<script src="js/tema-awal.js"></script>')
+bh = re.search(r'<script id="gs-i18n">(.*?)</script>', s, re.S)
+if bh:
+    w("js/bahasa.js", "/* bahasa tampilan Indonesia / English */\n" + bh.group(1).strip().replace('<\\/script', '</script') + "\n")
+    s = s.replace(bh.group(0), '<script src="js/bahasa.js"></script>')
 scripts = list(re.finditer(r"<script>(.*?)</script>", s, re.S)); assert len(scripts) == 1, len(scripts)
 L = scripts[0].group(1).split("\n")
 while L and not L[0].strip(): L.pop(0)

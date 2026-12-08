@@ -118,7 +118,7 @@ if (MODE_SERVER && $("#histBody")) { const io = "IntersectionObserver" in window
     return out;
   }
   function typeMsg(t) {
-    const el = $("#gsbMsg"); if (!el) return; clearInterval(typing);
+    const el = $("#gsbMsg"); if (!el) return; clearInterval(typing); if (window.GSI18N) t = GSI18N.t(t);
     if (RM) { el.textContent = t; return; }
     let k = 0; el.textContent = ""; typing = setInterval(() => { k += 2; el.textContent = t.slice(0, k); if (k >= t.length) clearInterval(typing); }, 28);
   }
@@ -135,4 +135,5 @@ if (MODE_SERVER && $("#histBody")) { const io = "IntersectionObserver" in window
   tick(); setInterval(tick, 15000);
   renderDash = (orig => function () { const r = orig.apply(this, arguments); try { refreshBar(); } catch (e) { console.error(e); } return r; })(renderDash);
   setInterval(() => { try { refreshBar(); } catch (e) {} }, 60000);
+  window.addEventListener("gs-lang", () => { msgs = []; try { refreshBar(); } catch (e) {} });
 })();

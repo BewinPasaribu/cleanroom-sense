@@ -17,6 +17,9 @@ window.GSHOST = { use: async name => ({ db, assets, user, downloads })[name] }
 ```
 Swapping that object is how the same app runs on Firebase, on the self-hosted server, and in the browser-only demo (`docs/js/penghubung-server.js`).
 
+## Language switch
+`js/bahasa.js` (built from the `gs-i18n` block in the source) translates the interface between Bahasa Indonesia and English while it is displayed: a dictionary of ~1,000 phrases and ~270 sentence patterns (numbers, names and room codes pass through), applied to text nodes and `placeholder` / `title` / `aria-label` through a `MutationObserver`. Switching back restores the original text exactly. Data, the official Excel/PDF forms, CSV exports, the audit log and photo stamps are never translated. The choice is stored per device (`localStorage`).
+
 ## Reading engine (runs on the phone)
 | Instrument | Method |
 |---|---|

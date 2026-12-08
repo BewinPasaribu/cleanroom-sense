@@ -32,6 +32,7 @@ In a pharmaceutical plant, every production room must be checked daily for tempe
 - **Exports**: monthly form as Excel and PDF (initials embedded), raw CSV, yearly recap (3 sheets: temperature, RH, pressure).
 - **Second-opinion model** (server): trains monthly on signed-off records, is tested on held-out recent photos, and is only used after a super admin approves it.
 - **Audit trail**: login, every change, approvals and model versions are logged; photos are fingerprinted (SHA-256) and kept 5 years.
+- **Bilingual interface**: Bahasa Indonesia / English switch on the sign-in screen and the top bar, remembered per device. Official forms, exports and evidence photos stay in Indonesian.
 
 ### Two ways to deploy
 | | `fb/` Firebase | `srv/` Self-hosted server |
@@ -50,7 +51,7 @@ cd out/server && cp konfig.contoh.json konfig.json && npm start
 Phone cameras only open over HTTPS — put the server behind a certificate the phones trust. Firebase setup: `fb/deploy/PANDUAN-DEPLOY.md`.
 
 ### Testing
-**335 automated tests, 335 passed** — 223 app tests in a real browser (Playwright), 37 server security-rule tests, 39 end-to-end tests (browser + real server, zero requests to the internet), 16 second-opinion-model tests, 7 backup tests, 13 retention / integrity tests. Source in `tests/`.
+**346 automated tests, 346 passed** — 234 app tests in a real browser (Playwright, including 11 for the language switch), 37 server security-rule tests, 39 end-to-end tests (browser + real server, zero requests to the internet), 16 second-opinion-model tests, 7 backup tests, 13 retention / integrity tests. Source in `tests/`.
 
 Reading-engine accuracy on labelled factory photos:
 
@@ -66,7 +67,9 @@ Reading-engine accuracy on labelled factory photos:
 These numbers show the engine works and knows when to refuse; they are not a formal validation. The factory test photos are not published (they show a real production site); `docs/contoh-foto/` holds cropped samples you can try in the demo.
 
 ### Demo
-`docs/` is a static copy of the app with a browser-only data layer (`localStorage`) and six sample rooms — nothing is sent anywhere. Open **Catat**, pick *R04* (LED) or *R01* (Magnehelic), and upload a photo from `docs/contoh-foto/`.
+`docs/` is a static copy of the app with a browser-only data layer (`localStorage`) and six sample rooms — nothing is sent anywhere. Switch to **English** with the language button at the top right if you like. Open **Record** (*Catat*), pick *R04* (LED) or *R01* (Magnehelic), and upload a photo from `docs/contoh-foto/`.
+
+<p align="center"><img src="media/layar/08-dashboard-english.png" width="70%" alt="Dashboard in English"></p>
 
 ### Stack
 Vanilla JavaScript (no framework), ONNX Runtime Web + PaddleOCR models, ExcelJS, pdf-lib, PDF.js, Node.js 22 (`node:sqlite`, `worker_threads`), Firebase (optional), Playwright for tests.
@@ -102,6 +105,7 @@ Di pabrik farmasi, setiap ruang produksi wajib dicek setiap hari: suhu, kelembab
 - **Ekspor** formulir bulanan Excel & PDF berparaf, CSV, rekap tahunan.
 - **AI pemeriksa** di server: berlatih bulanan dari catatan yang sudah ditandatangani, diuji dengan foto terbaru, dipakai setelah disetujui super admin.
 - **Jejak audit** lengkap; foto bersidik SHA-256 dan disimpan 5 tahun.
+- **Dua bahasa**: saklar Bahasa Indonesia / English di layar masuk dan bilah atas, diingat per perangkat. Formulir resmi, ekspor dan foto bukti tetap berbahasa Indonesia.
 
 ### Dua cara pasang
 - `fb/` — Firebase (Hosting + Firestore + Storage), butuh internet.
@@ -113,7 +117,7 @@ cd out/server && cp konfig.contoh.json konfig.json && npm start
 ```
 
 ### Pengujian
-**335 uji otomatis, 335 lulus** (aplikasi di browser, aturan keamanan server, ujung-ke-ujung, AI pemeriksa, cadangan, masa simpan). Hasil ketepatan mesin baca ada di tabel bagian English di atas. Foto uji asli dari pabrik tidak dipublikasikan; contoh foto yang sudah dipotong ada di `docs/contoh-foto/`.
+**346 uji otomatis, 346 lulus** (aplikasi di browser, saklar bahasa, aturan keamanan server, ujung-ke-ujung, AI pemeriksa, cadangan, masa simpan). Hasil ketepatan mesin baca ada di tabel bagian English di atas. Foto uji asli dari pabrik tidak dipublikasikan; contoh foto yang sudah dipotong ada di `docs/contoh-foto/`.
 
 ### Demo
 Buka https://bewinpasaribu.github.io/cleanroom-sense/, masuk dengan `Admin Demo` / `demo1234`, pilih **Catat** → *R04* (LED) atau *R01* (Magnehelic), lalu unggah foto dari `docs/contoh-foto/`. Data demo hanya tersimpan di browser Anda.
